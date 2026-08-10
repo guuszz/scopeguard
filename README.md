@@ -1,6 +1,15 @@
-# ScopeGuard
+<p align="center">
+  <img src="assets/scopeguard-banner.svg" width="100%" alt="ScopeGuard — validate scope before execution">
+</p>
 
-> Validate scope before a security tool touches a target.
+<p align="center">
+  <a href="https://github.com/guuszz/scopeguard/actions/workflows/ci.yml"><img src="https://github.com/guuszz/scopeguard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/guuszz/scopeguard/releases/tag/v0.1.0"><img src="https://img.shields.io/github/v/release/guuszz/scopeguard?color=22c55e" alt="Release"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
+</p>
+
+<p align="center"><strong>Validate scope before a security tool touches a target.</strong></p>
 
 ScopeGuard is a small Python CLI for compiling engagement scope rules, normalizing targets,
 and returning deterministic allow/deny decisions. Deny rules always take precedence.
@@ -38,6 +47,10 @@ python -m pip install -e .
 ```
 
 ## Quick start
+
+<p align="center">
+  <img src="docs/demo.gif" width="900" alt="ScopeGuard terminal demonstration">
+</p>
 
 Create a template:
 
@@ -143,4 +156,3 @@ network discovery. The included configuration uses reserved example names and pr
 ## License
 
 [MIT](LICENSE)
-
