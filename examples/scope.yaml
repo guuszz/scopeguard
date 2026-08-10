@@ -1,0 +1,13 @@
+version: 1
+engagement: portfolio-lab
+
+rules:
+  allow:
+    - example.test
+    - "*.example.test"
+    - 10.10.0.0/16
+    - https://api.example.test/v1/
+  deny:
+    - admin.example.test
+    - 10.10.10.10
+

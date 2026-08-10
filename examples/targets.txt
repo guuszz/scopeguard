@@ -1,0 +1,10 @@
+# Expected: allow
+app.example.test
+https://api.example.test/v1/users?id=10
+10.10.20.5
+
+# Expected: deny
+admin.example.test
+10.10.10.10
+external.test
+
