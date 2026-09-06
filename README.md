@@ -123,6 +123,14 @@ rules:
 
 ## Exit codes
 
+### CIDR targets
+
+A CIDR target means **all addresses**, not its first address. Approval requires
+containment in one allow IP/network rule and no overlap with any denied address
+or network. Hostname exclusions fail closed for CIDRs because DNS is not resolved.
+An allow union is not combined automatically. See [decision and regression notes](docs/cidr-engineering-notes.md).
+
+
 | Code | Meaning |
 |---:|---|
 | `0` | Valid configuration or every target allowed |

@@ -179,6 +179,8 @@ class Scope:
 
     def check(self, raw_target: str) -> Decision:
         target = normalize_target(raw_target)
+        if target.kind == RuleKind.NETWORK:
+            return self._check_network(target)
         for rule in self.deny:
             if _matches(rule, target):
                 return Decision(raw_target, target.normalized, False, "matched deny rule", rule.raw)
@@ -186,4 +188,34 @@ class Scope:
             if _matches(rule, target):
                 return Decision(raw_target, target.normalized, True, "matched allow rule", rule.raw)
         return Decision(raw_target, target.normalized, False, "no allow rule matched")
+
+    def _check_network(self, target: Target) -> Decision:
+        """Approve an entire network, never just its first address or an allow union."""
+        network = ipaddress.ip_network(target.normalized)
+        for rule in self.deny:
+            if rule.kind == RuleKind.NETWORK:
+                excluded = rule.network
+            else:
+                try:
+                    excluded = ipaddress.ip_network(ipaddress.ip_address(rule.host))
+                except ValueError:
+                    return Decision(target.raw, target.normalized, False,
+                                    "CIDR exclusion requires unresolved hostname", rule.raw)
+            if excluded is not None and excluded.version == network.version:
+                if network.overlaps(excluded):
+                    return Decision(target.raw, target.normalized, False,
+                                    "CIDR intersects deny rule", rule.raw)
+        for rule in self.allow:
+            if rule.kind == RuleKind.NETWORK:
+                permitted = rule.network
+            elif rule.kind == RuleKind.IP:
+                permitted = ipaddress.ip_network(ipaddress.ip_address(rule.host))
+            else:
+                continue
+            if permitted is not None and permitted.version == network.version:
+                if network.subnet_of(permitted):
+                    return Decision(target.raw, target.normalized, True,
+                                    "entire CIDR contained in allow rule", rule.raw)
+        return Decision(target.raw, target.normalized, False,
+                        "entire CIDR not contained in a single allow rule")
 
