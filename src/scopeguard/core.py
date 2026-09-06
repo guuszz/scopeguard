@@ -201,10 +201,10 @@ class Scope:
                 except ValueError:
                     return Decision(target.raw, target.normalized, False,
                                     "CIDR exclusion requires unresolved hostname", rule.raw)
-            if excluded is not None and excluded.version == network.version:
-                if network.overlaps(excluded):
-                    return Decision(target.raw, target.normalized, False,
-                                    "CIDR intersects deny rule", rule.raw)
+            if (excluded is not None and excluded.version == network.version
+                    and network.overlaps(excluded)):
+                return Decision(target.raw, target.normalized, False,
+                                "CIDR intersects deny rule", rule.raw)
         for rule in self.allow:
             if rule.kind == RuleKind.NETWORK:
                 permitted = rule.network
@@ -212,10 +212,10 @@ class Scope:
                 permitted = ipaddress.ip_network(ipaddress.ip_address(rule.host))
             else:
                 continue
-            if permitted is not None and permitted.version == network.version:
-                if network.subnet_of(permitted):
-                    return Decision(target.raw, target.normalized, True,
-                                    "entire CIDR contained in allow rule", rule.raw)
+            if (permitted is not None and permitted.version == network.version
+                    and network.subnet_of(permitted)):
+                return Decision(target.raw, target.normalized, True,
+                                "entire CIDR contained in allow rule", rule.raw)
         return Decision(target.raw, target.normalized, False,
                         "entire CIDR not contained in a single allow rule")
 
